@@ -34,7 +34,9 @@ The features are scaled by rank among the 34, so the faces use the whole range.
 - Over all 34 the rank correlation is −0.71. Shuffled 4,000 times it was never that strong.
 - It holds inside the companies, too. Of two models from the same one, the happier fixed fewer bugs in 34 of 42 pairs. In 11 more pairs they smile the same or fixed the same.
 
-We hadn't planned to look for this. We saw it when the photo was done, so it's not in the rules. And it's not cause and effect: newer versions cheer less and fix more, and nobody has tried what happens if you only take the cheering away. The eight big smiles are from four companies, so these aren't 34 independent models either.
+We hadn't planned to look for this. We saw it when the photo was done, so it's not in the rules. And it's not cause and effect: newer versions cheer less and fix more, and nobody has tried what happens to the bugs if you only take the cheering away. The eight big smiles are from four companies, so these aren't 34 independent models either.
+
+Something close has been tried, though. Lujain Ibrahim, Franziska Sofia Hafner and Luc Rocher [trained five models to sound warmer](https://www.nature.com/articles/s41586-026-10410-0) (Nature, April 2026). All five made more mistakes, on facts and on health questions. On math they stayed the same. Three of them were also trained to sound colder, and those did about as well as before, or better.
 
 ## The rules
 
