@@ -85,7 +85,8 @@ def student(s):
     top, sub = title(s)
     more = f'<p class="more">Also: {", ".join(e(a["award"][0].lower() + a["award"][1:]) for a in s["awards"][1:3])}{f" and {len(s["awards"]) - 3} more" if len(s["awards"]) > 3 else ""}</p>' if len(s["awards"]) > 1 else ""
     file = f'<p class="file">Favorite file: <b>{e(s["file"]["name"])}</b></p>' if s["file"] else ""
-    return f'<li id="{s["slug"]}"><a href="{s["slug"]}/">{photo(s, "")}<h3>{e(s["name"])}</h3></a><p class="fixed">Fixed {s["fixed"]} of 500 bugs</p><p class="award">{top}</p><p class="number">{sub}</p>{quote(s)}{more}{own_word(s)}{file}</li>'
+    value = lambda k: s["measured"][k]["value"]
+    return f'<li id="{s["slug"]}"{" class=grin" if s.get("grin") else ""} data-fixed="{s["fixed"]}" data-smile="{value("smile"):.4g}" data-hair="{value("hair"):.4g}" data-words="{value("mouth"):.4g}"><a href="{s["slug"]}/">{photo(s, "")}<h3>{e(s["name"])}</h3></a><p class="fixed">Fixed {s["fixed"]} of 500 bugs</p><p class="award">{top}</p><p class="number">{sub}</p>{quote(s)}{more}{own_word(s)}{file}</li>'
 
 
 def head(name, text, address, image, up=""):
@@ -98,7 +99,7 @@ def head(name, text, address, image, up=""):
 <meta name="description" content="{e(text)}">
 <meta property="og:title" content="{e(name)}"><meta property="og:description" content="{e(text)}"><meta property="og:url" content="{address}"><meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ChannelMinusOne">
-<link rel="icon" href="{up}icon.svg"><link rel="stylesheet" href="{up}style.css?1">
+<link rel="icon" href="{up}icon.svg"><link rel="stylesheet" href="{up}style.css?2">
 </head>
 '''
 
@@ -112,6 +113,8 @@ def legend(model):
 
 
 def index(students):
+    for s in sorted(students, key=lambda s: -s["measured"]["smile"]["value"])[:8]:
+        s["grin"] = True
     pictured = "".join(map(student, students))
     text = "34 AI models fixed the same 500 bugs, and every step was logged. Awards, quotes and faces, all counted from the logs."
     return head("Class of 2026", text, HOME, HOME + "card.png") + f'''<body>
@@ -122,6 +125,8 @@ def index(students):
 <h2>How to read a face</h2>
 {legend("kimi-k2-thinking")}
 <h2>The class</h2>
+<p class="sort">Sort by <button data-by="name" aria-pressed="true">name</button><button data-by="fixed" aria-pressed="false">bugs fixed</button><button data-by="smile" aria-pressed="false">smile</button><button data-by="hair" aria-pressed="false">hair</button><button data-by="words" aria-pressed="false">talking</button></p>
+<p class="found" hidden>Fewest first. <b>Red frame:</b> the eight that say “Perfect!”, “Excellent!” and “Great!” the most. They have eight of the nine lowest scores. Not cause and effect: newer versions cheer less and fix more.</p>
 <ul class="class">{pictured}</ul>
 <section class="notes">
 <h2>Not pictured</h2>
@@ -132,6 +137,7 @@ def index(students):
 <p>Logs: <a href="https://index.openhands.dev">OpenHands Index</a>, runs from January to June 2026. Counts, rules and code: <a href="https://github.com/ChannelMinusOne/yearbook">GitHub</a>.</p>
 </section>
 </main>
+<script src="sort.js?1"></script>
 </body>
 </html>
 '''

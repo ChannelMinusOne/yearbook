@@ -25,6 +25,17 @@ Every feature is a number from the logs. The faces are [Chernoff faces](https://
 
 The features are scaled by rank among the 34, so the faces use the whole range.
 
+## The happier the AI, the fewer bugs it fixed
+
+![The same 34 faces, fewest fixed bugs first. The big smiles are at the top](sorted.png)
+
+- The eight biggest smiles have eight of the nine lowest scores. The one in between is Trinity Large Thinking.
+- The ten that cheer the most fixed 321 bugs on average, the ten that never do 393.
+- Over all 34 the rank correlation is −0.71. Shuffled 4,000 times it was never that strong.
+- It holds inside the companies, too. Of two models from the same one, the happier fixed fewer bugs in 34 of 42 pairs. In 11 more pairs they smile the same or fixed the same.
+
+We hadn't planned to look for this. We saw it when the photo was done, so it's not in the rules. And it's not cause and effect: newer versions cheer less and fix more, and nobody has tried what happens if you only take the cheering away. The eight big smiles are from four companies, so these aren't 34 independent models either.
+
 ## The rules
 
 The awards, how each one is counted and what the faces mean were fixed before we had looked at most of the logs: [RULES.md](RULES.md), first published [here](https://github.com/ChannelMinusOne/done/commit/9ff9901). What changed after that is at the end of the same page.
@@ -49,6 +60,8 @@ The awards, how each one is counted and what the faces mean were fixed before we
 | `data/sessions/` | one line per session with a few dozen counts |
 | `data/phrases/` | the sentences, file names and words each model repeated |
 | `data/runs.csv` | the 34 runs and where their logs are |
+
+For the smile and the score, see `fixed` and `measured.smile` in `data/class.json`.
 
 ## Run it
 

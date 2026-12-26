@@ -23,6 +23,10 @@ h1{font-size:118px;letter-spacing:-.025em;line-height:.95}.top p{font-size:27px;
 .grid .none{grid-column:span 2;text-align:left;white-space:normal;font-weight:400;font-size:21px;line-height:1.35;align-self:center;padding-left:14px}
 .none b{display:block;font:400 31px/1.1 Caprasimo;color:var(--maroon);margin-bottom:7px}
 .foot{position:absolute;left:44px;right:44px;top:1477px;font-size:21.5px;line-height:1.42}.foot i{color:var(--maroon)}"""
+RANKED = """
+.top h1,.top p{white-space:nowrap}.top p{font-size:25px}.grid{top:166px;gap:8px 16px}.grid .photo{height:174px}
+.grid div{line-height:24px}.grid div b{font:400 24px/24px Caprasimo;color:var(--maroon)}.grid div>span:not(.photo){font-size:14.5px;letter-spacing:-.02em;font-weight:400}.grid div>span.long{font-size:12.6px;letter-spacing:-.04em}
+.grid .grin .photo{border-color:#c22f2f}.grid .none{line-height:1.35}.grid .none b{font:400 31px/1.1 Caprasimo;color:#c22f2f}"""
 WIDE = """body{height:630px;position:relative}
 .top{position:absolute;left:40px;right:40px;top:30px;display:flex;justify-content:space-between;align-items:flex-end}
 h1{font-size:104px;letter-spacing:-.025em;line-height:.95}.top p{font-size:29px;line-height:1.3;text-align:right;padding-bottom:6px}
@@ -52,6 +56,16 @@ def poster(students):
 <p class="foot">Every face is drawn from the logs. <i>Hair:</i> files it made. <i>Smile:</i> “Perfect!”, “Excellent!” and “Great!” <i>Big eyes:</i> looks around longer before the first edit. <i>Glasses:</i> keeps a to-do list. <i>Sweater:</i> the company.</p></body>''')
 
 
+def ranked(students):
+    """The same class, but the one that fixed the fewest bugs stands first. A red frame for the eight that cheer the most."""
+    order = sorted(students, key=lambda s: (s["fixed"], -s["measured"]["smile"]["value"], s["name"]))
+    grins = {s["slug"] for s in sorted(students, key=lambda s: -s["measured"]["smile"]["value"])[:8]}
+    faces = "".join(f'<div{" class=grin" if s["slug"] in grins else ""}>{photo(s)}<b>{s["fixed"]}</b> <span{" class=long" if len(s["name"]) > 15 else ""}>{e(s["name"])}</span></div>' for s in order)
+    return BASE.format("Sorted class photo", PHOTO + RANKED, f'''<body><div class="top"><h1>Class of 2026</h1><p><span class="bars"><i></i>CH −1</span><br>{len(students)} AI models, the same<br>500 bugs. Fewest fixed first.</p></div>
+<div class="grid">{faces}<div class="none"><b>Red frame</b>the eight that say “Perfect!”, “Excellent!” and “Great!” the most</div></div>
+<p class="foot">Every face is drawn from the logs. <i>Smile:</i> “Perfect!”, “Excellent!” and “Great!” <i>Hair:</i> files it made. <i>Big eyes:</i> looks around longer before the first edit. <i>Glasses:</i> keeps a to-do list. <i>Sweater:</i> the company.</p></body>''')
+
+
 def wide(students):
     """What a link to the yearbook looks like."""
     faces = "".join(photo(s) for s in students)
@@ -70,6 +84,7 @@ def main():
     students, out = json.load(open(sys.argv[1], encoding="utf-8"))["students"], sys.argv[2]
     write = lambda name, text: open(f"{out}/{name}", "w", encoding="utf-8", newline="\n").write(text)
     write("photo.html", poster(students))
+    write("sorted.html", ranked(students))
     write("card.html", wide(students))
     for part in range(2):
         write(f"cards-{part + 1}.html", BASE.format("Cards", CARD, "<body>" + "".join(map(card, students[part * 17:(part + 1) * 17])) + FIT + "</body>"))
