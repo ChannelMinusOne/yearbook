@@ -1,0 +1,35 @@
+model,name,released,score,run_date,log
+Qwen3-Coder-480B,Qwen3 Coder 480b,2025-07-23,62.4,2026-01-26,https://results.eval.all-hands.dev/eval-20979851181-qwen-3-cod_litellm_proxy-fireworks_ai-qwen3-coder-480b-a35b-instruct_26-01-14-09-02.tar.gz
+claude-sonnet-4-5,Claude Sonnet 4.5,2025-09-29,74.2,2026-01-26,https://results.eval.all-hands.dev/eval-21104232299-claude-son_litellm_proxy-claude-sonnet-4-5-20250929_26-01-18-07-25.tar.gz
+Kimi-K2-Thinking,Kimi K2 Thinking,2025-11-06,69.2,2026-01-26,https://results.eval.all-hands.dev/eval-21078698262-kimi-k2-th_litellm_proxy-moonshot-kimi-k2-thinking_26-01-17-16-26.tar.gz
+Gemini-3-Pro,Gemini 3 Pro,2025-11-18,70.6,2026-01-26,https://results.eval.all-hands.dev/eval-21011486666-gemini-3-p_litellm_proxy-gemini-gemini-3-pro-preview_26-01-15-07-43.tar.gz
+claude-opus-4-5,Claude Opus 4.5,2025-11-24,76.6,2026-01-27,https://results.eval.all-hands.dev/eval-21370451733-claude-4-5_litellm_proxy-anthropic-claude-opus-4-5-20251101_26-01-26-23-59.tar.gz
+DeepSeek-V3.2-Reasoner,DeepSeek V3.2 Reasoner,2025-12-01,71.6,2026-01-27,https://results.eval.all-hands.dev/eval-21386741317-deepseek-v_litellm_proxy-deepseek-deepseek-reasoner_26-01-27-17-23.tar.gz
+GPT-5.2,GPT-5.2,2025-12-11,74.6,2026-01-26,https://results.eval.all-hands.dev/eval-21010530639-gpt-5-2_litellm_proxy-openai-gpt-5-2-2025-12-11_26-01-15-04-24.tar.gz
+Nemotron-3-Nano,Nemotron 3 Nano,2025-12-15,34.2,2026-01-27,https://results.eval.all-hands.dev/eval-21370501716-nemotron-3_litellm_proxy-openai-NVIDIA-Nemotron-3-Nano-30B-A3B-FP8_26-01-27-05-06.tar.gz
+GPT-5.2-Codex,GPT-5.2 Codex,2025-12-18,73.8,2026-01-26,https://results.eval.all-hands.dev/eval-21386738547-gpt-5-2-co_litellm_proxy-gpt-5-2-codex_26-01-27-12-57.tar.gz
+GLM-4.7,GLM-4.7,2025-12-22,73.4,2026-02-01,https://results.eval.all-hands.dev/swebench/litellm_proxy-openrouter-z-ai-glm-4-7/21547894190/results.tar.gz
+Gemini-3-Flash,Gemini 3 Flash,2025-12-22,74.6,2026-01-26,https://results.eval.all-hands.dev/eval-21179606180-gemini-3-f_litellm_proxy-gemini-gemini-3-flash-preview_26-01-21-03-09.tar.gz
+MiniMax-M2.1,MiniMax M2.1,2025-12-23,68.8,2026-01-26,https://results.eval.all-hands.dev/eval-21213160613-minimax-m2_litellm_proxy-minimax-MiniMax-M2-1_26-01-21-21-13.tar.gz
+Gemini-3.1-Pro,Gemini 3.1 Pro,2026-01-15,76.8,2026-06-11,https://results.eval.all-hands.dev/swebench/litellm_proxy-gemini-3-1-pro-preview/27326680626/results.tar.gz
+Kimi-K2.5,Kimi K2.5,2026-01-27,68.8,2026-01-30,https://results.eval.all-hands.dev/swebench/litellm_proxy-moonshot-kimi-k2-5/21417485547/results.tar.gz
+Qwen3-Coder-Next,Qwen3 Coder Next,2026-02-02,66.6,2026-02-06,https://results.eval.all-hands.dev/swebench/litellm_proxy-openrouter-qwen-qwen3-coder-next/21713643251/results.tar.gz
+claude-opus-4-6,Claude Opus 4.6,2026-02-05,76.8,2026-03-26,https://results.eval.all-hands.dev/swebench/litellm_proxy-anthropic-claude-opus-4-6/23560449752/results.tar.gz
+GLM-5,GLM-5,2026-02-11,73.4,2026-02-18,https://results.eval.all-hands.dev/swebench/litellm_proxy-openrouter-z-ai-glm-5/22118959539/results.tar.gz
+MiniMax-M2.5,MiniMax M2.5,2026-02-11,72.6,2026-02-11,https://results.eval.all-hands.dev/swebench/litellm_proxy-jade-spark-2862/21885618644/results.tar.gz
+claude-sonnet-4-6,Claude Sonnet 4.6,2026-02-17,74.4,2026-02-21,https://results.eval.all-hands.dev/swebench/litellm_proxy-anthropic-claude-sonnet-4-6/22234586134/results.tar.gz
+Qwen3.5-Flash,Qwen3.5 Flash,2026-02-24,62.0,2026-04-12,https://results.eval.all-hands.dev/swebench/litellm_proxy-dashscope-qwen3-5-flash-2026-02-23/24193134639/results.tar.gz
+GPT-5.4,GPT-5.4,2026-03-05,75.6,2026-04-24,https://results.eval.all-hands.dev/swebench/litellm_proxy-openai-gpt-5-4/24890465655/results.tar.gz
+Nemotron-3-Super,Nemotron 3 Super,2026-03-11,62.0,2026-04-09,https://results.eval.all-hands.dev/swebench/litellm_proxy-converse-nemotron-super-3-120b/24135041475/results.tar.gz
+MiniMax-M2.7,MiniMax M2.7,2026-03-18,75.6,2026-03-23,https://results.eval.all-hands.dev/swebench/litellm_proxy-minimax-MiniMax-M2-7/23463806447/results.tar.gz
+Qwen3.6-Plus,Qwen3.6 Plus,2026-04-01,74.2,2026-04-04,https://results.eval.all-hands.dev/swebench/litellm_proxy-dashscope-qwen3-6-plus/23957434539/results.tar.gz
+Trinity-Large-Thinking,Trinity Large Thinking,2026-04-01,56.8,2026-04-10,https://results.eval.all-hands.dev/swebench/litellm_proxy-trinity-large-thinking/24168488722/results.tar.gz
+GLM-5.1,GLM-5.1,2026-04-07,75.0,2026-04-21,https://results.eval.all-hands.dev/swebench/litellm_proxy-openrouter-z-ai-glm-5-1/24697829798/results.tar.gz
+claude-opus-4-7,Claude Opus 4.7,2026-04-16,81.6,2026-06-02,https://results.eval.all-hands.dev/swebench/litellm_proxy-anthropic-claude-opus-4-7/26818006424/results.tar.gz
+Kimi-K2.6,Kimi K2.6,2026-04-20,74.6,2026-04-27,https://results.eval.all-hands.dev/swebench/litellm_proxy-moonshot-kimi-k2-6/25007210109/results.tar.gz
+GPT-5.5,GPT-5.5,2026-04-23,78.2,2026-05-04,https://results.eval.all-hands.dev/swebench/litellm_proxy-openai-gpt-5-5/25335148711/results.tar.gz
+DeepSeek-V4-Pro,DeepSeek V4 Pro,2026-04-24,73.2,2026-05-16,https://results.eval.all-hands.dev/swebench/litellm_proxy-deepseek-deepseek-v4-pro/25967325971/results.tar.gz
+Gemini-3.5-Flash,Gemini 3.5 Flash,2026-05-19,78.6,2026-06-12,https://results.eval.all-hands.dev/swebench/litellm_proxy-gemini-3-5-flash/27377757089/results.tar.gz
+claude-opus-4-8,Claude Opus 4.8,2026-05-28,83.8,2026-06-01,https://results.eval.all-hands.dev/swebench/litellm_proxy-anthropic-claude-opus-4-8/26737081181/results.tar.gz
+MiniMax-M3,MiniMax M3,2026-06-01,76.4,2026-06-03,https://results.eval.all-hands.dev/swebench/litellm_proxy-minimax-MiniMax-M3/26898014216/results.tar.gz
+claude-fable-5,Claude Fable 5,2026-06-09,95.8,2026-06-11,https://results.eval.all-hands.dev/swebench/litellm_proxy-anthropic-claude-fable-5/27367020821/results.tar.gz
