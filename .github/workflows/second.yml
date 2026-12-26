@@ -11,9 +11,9 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 7
+      max-parallel: 11
       matrix:
-        model: [Gemini-3.1-Pro, claude-sonnet-4-5, claude-opus-4-5, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-7, GPT-5.2, GPT-5.4, GPT-5.5, DeepSeek-V4-Pro]
+        model: [Gemini-3.1-Pro, Gemini-3.5-Flash, claude-sonnet-4-5, claude-opus-4-5, claude-opus-4-6, claude-sonnet-4-6, claude-opus-4-7, GPT-5.2, GPT-5.4, GPT-5.5, DeepSeek-V4-Pro]
     name: ${{ matrix.model }}
     steps:
       - uses: actions/checkout@v7
