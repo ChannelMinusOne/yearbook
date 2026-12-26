@@ -109,12 +109,12 @@ Everything above this line is the text we froze, unchanged. This is what happene
 
 **We counted more than once.** The first count used our own copy of the logs, and in that copy long messages were cut at 3,000 characters. So we read the whole logs again, and five awards changed hands: Most talkative, Easily fascinated, Most suspicious, Most likely to apologize, and Most likely to leave the lights on.
 
-Then one of us counted ten models again with a program of their own, and we found two more things.
+Then one of us counted 17 things about ten models again with [a program of their own](https://github.com/ChannelMinusOne/yearbook/tree/second-count), and we found two more problems.
 
 - The logs of three Gemini models keep the thinking in two places, the same text twice. We had counted both copies.
 - What the logs of Claude and Gemini call thinking is a summary of it. [Anthropic](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration) and [Google](https://aistudio.google.com/docs/thinking) say so themselves. The words in a summary aren't always the model's: when Gemini 3.1 Pro thinks "Oops.", which is 2 tokens, the summary is 189 words long and says it four times. [There is more about that here](https://github.com/ChannelMinusOne/oops).
 
-The rules above say that an award about thinking is only open to models whose log contains the thinking. We had let the summaries in, and now they are out: for Claude, Gemini and GPT only what the model wrote itself counts, between its commands, in its report, or in the "think" tool. That took the oops and the apologies away from Gemini 3.1 Pro and the aha moment away from Claude Sonnet 4.5. The smoking gun now goes to nobody, because three models found two each.
+The rules above say that an award about thinking is only open to models whose log contains the thinking. We had let the summaries in, and now they are out: for Claude, Gemini and GPT only what the model wrote itself counts, between its commands, in its report, or in the "think" tool. For the three awards per 1,000 words of thinking it's the tool alone. That took the oops and the apologies away from Gemini 3.1 Pro and the aha moment away from Claude Sonnet 4.5. The smoking gun now goes to nobody, because three models found two each.
 
 **A model without an award also shows the one it came closest to.** That wasn't in the rules, but "Runner-up: most likely to say oops" tells you more than a word. If the best place is fourth or worse, the model's own word is on top, as the rules say.
 
