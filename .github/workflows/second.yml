@@ -1,0 +1,27 @@
+# The second count, only for the logs of the models our claims are about: the archives are large and somebody else pays for the traffic.
+name: second
+on:
+  push:
+    branches: [second-count]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        model: [Gemini-3.1-Pro, MiniMax-M3, Nemotron-3-Super, GPT-5.2-Codex, claude-opus-4-8, Qwen3-Coder-Next, Kimi-K2-Thinking, DeepSeek-V3.2-Reasoner, MiniMax-M2.1, Gemini-3.5-Flash]
+    name: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          time python3 second.py "$(grep "^$MODEL," data/runs.csv | cut -d, -f6)" "$MODEL.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.model }}
+          path: ${{ matrix.model }}.json
