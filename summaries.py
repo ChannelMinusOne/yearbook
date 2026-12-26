@@ -69,6 +69,8 @@ def main():
     print("more words than the WHOLE answer had tokens:", out["more words than the whole answer had tokens"], "of", len(whole))
     known = [(t, c) for _, t, c, x in rows if t and c]
     print("sum of thought lengths:", sum(t for t, _ in known), "sum of whole answers:", sum(c for _, c in known), "words shown:", sum(r[2] for r in both))
+    silent = sorted((t for _, t, _, x in rows if t and not x), reverse=True)
+    print("only the answers with a visible text:", sum(r[1] for r in both), "tokens of thought,", sum(r[2] for r in both), "words; without one:", len(silent), "answers,", sum(silent), "tokens, longest", silent[:3])
     for x, k in collections.Counter(r[3] for r in more).most_common(5):
         print(k, "times", words(x), "words:", repr(x[:300]))
     for s, t, w, x in sorted(more, key=lambda r: -r[2] / r[1])[:5]:
