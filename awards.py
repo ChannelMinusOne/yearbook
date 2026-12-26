@@ -127,7 +127,7 @@ def main():
         values = {m: measure(S) for m, S in data.items() if allowed is None or allowed(S)}
         order = sorted((m for m in values if values[m] is not None), key=lambda m: -direction * values[m])
         tie = len(order) > 1 and values[order[0]] == values[order[1]]
-        result[key] = {"award": award, "unit": unit, "most": direction == MOST, "winner": None if tie or not order else order[0], "values": {m: round(values[m], 3) for m in order}}
+        result[key] = {"award": award, "unit": unit, "most": direction == MOST, "winner": None if tie or not order else order[0], "values": {m: round(values[m], 5) for m in order}}
         print(f"{award[:46]:46}", ", ".join(f"{m} {values[m]:.2f}" for m in order[:3]), "(tie)" if tie else "")
     json.dump(result, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 

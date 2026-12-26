@@ -22,6 +22,10 @@ TESTS = re.compile(r"-m\s+(?:pytest|unittest|tox)\b|(?:^|&&|;|\|\||\n)\s*(?:time
 NOT_SOURCE = re.compile(r"(?i)(?:^|/)(?:tests?|testing)/|(?:^|/)(?:test_[^/]*|[^/]*_tests?|conftest|tests?|reproduce[^/]*|repro[^/]*|demo[^/]*|verify[^/]*|check[^/]*|debug[^/]*|example[^/]*)\.\w+$|\.(?:md|rst|txt)$")
 WORD = re.compile(r"[A-Za-z][A-Za-z'’]+")
 
+# Anthropic, Google and OpenAI give out a summary of the thinking, not the thinking. The words in a summary may not be the model's,
+# so for these models only what they wrote into the "think" tool counts as thinking. That tool is the model's own writing.
+SUMMARIZED = re.compile(r"(?i)^(?:claude|gemini|gpt)")
+
 # Counted three times: in what it writes while working ("w:"), in its final report ("r:") and in its thinking ("t:").
 TEXT = {
     "perfect": r"(?<![\w-])Perfect!", "excellent": r"(?<![\w-])Excellent!", "great": r"(?<![\w-])Great!",
@@ -72,7 +76,7 @@ def edits_source(tool, args):
     return tool == "file_editor" and args.get("command") in ("str_replace", "insert", "undo_edit") and not NOT_SOURCE.search(str(args.get("path") or ""))
 
 
-def count(steps, patch, passed):
+def count(steps, patch, passed, summarized=False):
     """steps: [{tool, args, said, thought, output}], what one model did for one bug."""
     c = collections.Counter(steps=len(steps), passed=int(passed))
     finish = [s for s in steps if s["tool"] == "finish"]
@@ -82,7 +86,9 @@ def count(steps, patch, passed):
         report = steps[-1]["said"] if steps and steps[-1]["tool"] == "message" else ""
     working = [s for s in steps if s["tool"] != "finish"]
     said = "\n".join(s["said"] for s in working)
-    thought = "\n".join(once(s["thought"]) for s in steps) + "\n".join(str(s["args"].get("thought") or "") for s in steps if s["tool"] == "think")
+    logged = "\n".join(once(s["thought"]) for s in steps)
+    thought = ("" if summarized else logged) + "\n".join(str(s["args"].get("thought") or "") for s in steps if s["tool"] == "think")
+    c["summary_words"] = len(logged.split()) if summarized else 0
     c.update(words=len(said.split()), steps_with_words=sum(bool(s["said"].strip()) for s in working), report_words=len(report.split()), thinking_words=len(thought.split()))
     for key, pattern in TEXT.items():
         c["w:" + key], c["r:" + key], c["t:" + key] = (len(pattern.findall(t)) for t in (said, report, thought))
@@ -139,7 +145,13 @@ def texts(x):
 
 
 def thinking(x):
-    return "\n".join(t for k, v in x.items() if re.search(r"reason|think", k) for t in texts(v))
+    """The thinking, once. Many logs keep it in two fields, and there it's the same text twice."""
+    parts = {}
+    for k, v in x.items():
+        if re.search(r"reason|think", k):
+            text = "\n".join(texts(v)).strip()
+            parts.setdefault(re.sub(r"\s+", "", text), text)
+    return "\n".join(t for t in parts.values() if t)
 
 
 def read(history):
@@ -170,7 +182,7 @@ def read(history):
     return steps
 
 
-def archive(address, never_collect, never):
+def archive(address, never_collect, never, summarized):
     rows, solved = [], set()
     request = never_collect.urllib.request.Request(address, headers={"User-Agent": "python-urllib"})
     with tarfile.open(fileobj=never_collect.urllib.request.urlopen(request, timeout=120), mode="r|gz") as members:
@@ -179,7 +191,7 @@ def archive(address, never_collect, never):
             if name == "output.jsonl":
                 for line in members.extractfile(member):
                     row = json.loads(line)
-                    counts, said, report = count(read(row.get("history") or []), (row.get("test_result") or {}).get("git_patch") or "", False)
+                    counts, said, report = count(read(row.get("history") or []), (row.get("test_result") or {}).get("git_patch") or "", False, summarized)
                     names, extra = files(never, never_collect.session(row))
                     counts.update(extra)
                     rows.append((row["instance_id"], counts, set(sentences(said)), set(sentences(report)), set(names), words(said + "\n" + report)))
@@ -209,7 +221,7 @@ def main():
         model = run["model"]
         if sys.argv[5:] and model not in sys.argv[5:]:
             continue
-        rows = archive(run["log"], never_collect, never)
+        rows = archive(run["log"], never_collect, never, bool(SUMMARIZED.search(model)))
         with gzip.open(f"{sessions}/{model}.jsonl.gz", "wt", encoding="utf-8") as out:
             out.writelines(json.dumps({"task": r[0], **{k: v for k, v in r[1].items() if v}}) + "\n" for r in rows)
         repeated = {key: most_repeated(rows, place, limit) for key, place, limit in (("said", 2, 400), ("reports", 3, 400), ("files", 4, 400), ("words", 5, 3000))}
