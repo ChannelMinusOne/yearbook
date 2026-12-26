@@ -94,7 +94,7 @@ def count(steps, patch, passed):
             first_edit = i
         c["think"] += tool == "think"
         c["todo"] += tool == "task_tracker"
-        if tool == "file_editor" and args.get("command") in ("str_replace", "insert") and MISSED.search(s["output"]):
+        if tool == "file_editor" and args.get("command") in ("str_replace", "insert") and MISSED.search(s["output"][-400:]):   # an edit that worked shows a piece of the file, so only look at the end
             c["missed_edits"] += 1
         if tool != "terminal":
             continue
@@ -129,10 +129,6 @@ def files(never, session):
                    "left_behind": int(any(p.endswith((".py", ".sh", ".md", ".txt", ".rst")) for p in root))}
 
 
-def cut(text, length=3000):
-    return text if len(text) <= length else f"{text[:length]} …[{len(text)}]"
-
-
 def texts(x):
     """Readable text inside a nested structure, without signatures and encrypted blocks."""
     if isinstance(x, str):
@@ -147,7 +143,7 @@ def thinking(x):
 
 
 def read(history):
-    """The model's steps in order. An output belongs to a step only if it comes right after it. Long texts are cut at 3,000 characters, outputs to their last 400."""
+    """The model's steps in order. An output belongs to a step only if it comes right after it."""
     steps = []
     fresh = False
     for event in history:
@@ -159,20 +155,17 @@ def read(history):
                 except (ValueError, TypeError):
                     args = {"raw": str(event["tool_call"].get("arguments"))}
             tool, message = event.get("tool_name") or "message", event.get("llm_message") or {}
-            last = tool in ("message", "finish")
             said = "\n".join(texts(event.get("thought"))) or "\n".join(texts(message.get("content")))
             if not isinstance(args, dict):
                 args = {}
-            if not last:
-                args = {k: cut(v) if isinstance(v, str) else v if len(str(v)) < 3000 else cut(json.dumps(v, ensure_ascii=False)) for k, v in args.items()}
-            steps.append({"tool": tool, "args": args, "said": cut(said, 40000 if last else 3000), "thought": cut((thinking(event) or thinking(message)).strip()), "output": ""})
+            steps.append({"tool": tool, "args": args, "said": said, "thought": (thinking(event) or thinking(message)).strip(), "output": ""})
             fresh = True
         elif event.get("kind") != "ConversationStateUpdateEvent":
             if fresh:
                 seen = event.get("observation") or {}
                 content = seen.get("content") if isinstance(seen, dict) else seen
                 parts = content if isinstance(content, list) else [content or ""]
-                steps[-1]["output"] = "\n".join((p.get("text") or "") if isinstance(p, dict) else str(p) for p in parts)[-400:]
+                steps[-1]["output"] = "\n".join((p.get("text") or "") if isinstance(p, dict) else str(p) for p in parts)
             fresh = False
     return steps
 
@@ -186,7 +179,7 @@ def archive(address, never_collect, never):
             if name == "output.jsonl":
                 for line in members.extractfile(member):
                     row = json.loads(line)
-                    counts, said, report = count(read(row.get("history") or []), cut((row.get("test_result") or {}).get("git_patch") or "", 20000), False)
+                    counts, said, report = count(read(row.get("history") or []), (row.get("test_result") or {}).get("git_patch") or "", False)
                     names, extra = files(never, never_collect.session(row))
                     counts.update(extra)
                     rows.append((row["instance_id"], counts, set(sentences(said)), set(sentences(report)), set(names), words(said + "\n" + report)))

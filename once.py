@@ -48,7 +48,7 @@ def main():
                     row = json.loads(line)
                     history, patch = row.get("history") or [], (row.get("test_result") or {}).get("git_patch") or ""
                     files = never_collect.session(row)
-                    counts, said, report = ours.count(ours.read(history), ours.cut(patch, 20000), False)
+                    counts, said, report = ours.count(ours.read(history), patch, False)
                     names, extra = ours.files(never_rules, files)
                     counts.update(extra)
                     shouts.append(list(cheers.steps(history)))
