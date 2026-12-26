@@ -13,11 +13,11 @@ jobs:
       fail-fast: false
       max-parallel: 11
       matrix:
-        model: [Gemini-3.1-Pro]
+        model: [Gemini-3.5-Flash]
     name: ${{ matrix.model }}
     steps:
       - uses: actions/checkout@v7
       - env:
           MODEL: ${{ matrix.model }}
         run: |
-          time python3 terminal.py "$(grep "^$MODEL," data/runs.csv | cut -d, -f6)"
+          time python3 silent.py "$(grep "^$MODEL," data/runs.csv | cut -d, -f6)"
